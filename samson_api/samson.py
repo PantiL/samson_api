@@ -24,7 +24,14 @@ class Samson:
         }
         try:
             r = requests.get(
-                url=self.url, params={"api_key": self.api_key}, headers=headers
+                url=self.url,
+                params={
+                    "api_key": self.api_key,
+                    "pagination_count": pagination_count,
+                    "pagination_page": pagination_page,
+                    "category": category,
+                },
+                headers=headers,
             )
             return r.json()
         except RequestException as e:
