@@ -11,7 +11,7 @@ class Samson:
     def __init__(self, api_key: str) -> None:
         self.api_key = api_key
 
-    def sku(
+    def get_goods(
         self,
         pagination_count: int = 10000,
         pagination_page: int = 1,
