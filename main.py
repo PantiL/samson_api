@@ -6,10 +6,11 @@ page = 1
 next = True
 while next:
     print(f"page - {page}")
-    json = samson.sku(pagination_count=1000, pagination_page=page)
+    json = samson.get_goods(pagination_count=10000, pagination_page=page)
     data = data + json.get("data", [])
-    meta = json.get("meta", {})
-    pagination = meta.get("pagination", {})
-    next = "next" in pagination
-    page = page + 1
+    try:
+        next = "next" in json["meta"]["pagination"]
+        page = page + 1
+    except KeyError:
+        break
 print(len(data))
